@@ -1,16 +1,28 @@
-function MoveZerosAtEndArray(arr) {
-    let x = 0;
+function moveZerosToEnd(arr){
 
-    for (let i = 0; i < arr.length; i++) {          // ✓ #1: starts at 0
-        if (arr[i] != 0) {
-            if (arr[x] == 0) {
-                let temp = arr[x];                   // ✓ #2: temp declared and used consistently
-                arr[x] = arr[i];
-                arr[i] = temp;
-            }
-            x++;                                     // ✓ #3: runs every time arr[i] != 0, regardless of swap
+    let i = 0;
+
+    for(let j =  1; j < arr.length; j++){
+        if(arr[i] == 0 && arr[j] != 0 ){
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+            i++;
         }
     }
-
-    return arr;                                       // ✓ #4: returns the array
+    return arr;
 }
+
+console.log(moveZerosToEnd([1,0,8]));
+
+
+function moveZerosToEnd(arr){
+    let i = 0;
+    for(let j =  0; j < arr.length; j++){
+        if(arr[j] != 0 ){
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+            i++;
+        }
+    }
+    return arr;
+}
+//note here if i and j both are zero we swap the same element and j keeps moving on encountering non zero
+console.log(moveZerosToEnd([1,0,8,1,1,0,0,0,0,1]));
