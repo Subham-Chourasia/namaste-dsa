@@ -1,24 +1,37 @@
-function createRateLimiter(maxCalls, timeLimit){
-    let callCount = 0;
-    let windowStart = Date.now();
-    return function(){
+function rateLimiter(maxCalls, time){
+    let firstCall = null;
+    let calls = 0;
+    return function(...args){
         let now = Date.now();
-        if(now - windowStart >= timeLimit){
-            callCount = 0;
-            windowStart = now;
+        if(firstCall == null || now - firstCall >= time){
+            firstCall = now;
+            calls = 0;
         }
-        if((callCount >=maxCalls )){
-            return "Rate limited";
+        if(calls >= maxCalls ) return "Rate limited";
+        calls++;
+        console.log("Query: ", args);
+        return true;
+    }
+}
+function dynamicRateLimiter(maxCalls, time){
+    let records = [];
+    return function(...args){
+        let now = Date.now();
+        while(records.length > 0 && (now - records[0] > time)){
+            records.shift();
         }
-        ++callCount;
+        if(records.length >= maxCalls) return false;
+        records.push(now);
+        console.log("Query: ", args);
         return true;
     }
 }
 
-const limiter = createRateLimiter(3, 1000);
-console.log(limiter()); // true
-console.log(limiter()); // true
-console.log(limiter()); // true
-console.log(limiter()); // false
 
-setTimeout(() => console.log(limiter()), 1100); // true, new window
+const x = dynamicRateLimiter(10, 3000);
+x("Hi");
+x("Hi i");
+x("Hi i m");
+setTimeout(() => {}, 3000);
+x("Hi i m good");
+x("Hi i m good boy");
