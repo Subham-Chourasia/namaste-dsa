@@ -14,7 +14,7 @@ function myNewPerson(Constructor, ...args){
         Object.setPrototypeOf(obj, proto);
     }
 
-    // this inside the constructor is the new object
+    // this inside the constructor is the  object we created
     const result = Constructor.apply(obj, args);
 
     return isObject(result) ? result : obj;
