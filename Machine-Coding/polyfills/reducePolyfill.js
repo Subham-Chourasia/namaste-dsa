@@ -5,7 +5,7 @@ Array.prototype.reduce = function (callback, initialValue){
 
     let acc, startIndex;
     let fixedLength = this.length;
-    if(arguments.length >=2){
+    if (arguments.length >= 2){
         acc = initialValue;
         startIndex = 0;
     } else {
